@@ -33,16 +33,17 @@ void openstatus(int mymoney){
 int betcommand;
 void selectmybetcommand(){
     int selectflag = 0;
-    while(selectflag = 0){
+    int betnumber;
+    while(selectflag == 0){
         printf("掛け金を選択して下さい（【1】$10【2】$30【3】$50）->");
-        scanf("%d\n", &command);
-        if(command < 0 || command > 3){
+        scanf("%d\n", &betnumber);
+        if(betnumber < 1 || betnumber > 3){
             printf("※エラー：掛け金は1~3の数字から一つ選択して下さい。");
             continue;
         } else{
-            if(command == 1){
+            if(betnumber == 1){
                 betcommand = 10;
-            } else if(command == 2){
+            } else if(betnumber == 2){
                 betcommand = 30;
             } else{
                 betcommand = 50;
@@ -87,7 +88,7 @@ void mynextaction(int commandnumber){
         if(commandnumber == 2){
             for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
                 if(playerhand[i] == '0'){
-                    playerhand[i] = randomnunber();
+                    playerhand[i] = randomnumber();
                     break;
                 }
                 playersum += playerhand[i];
