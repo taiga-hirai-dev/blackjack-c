@@ -55,7 +55,7 @@ void selectmybetcommand(){
 int dealerhand[HAND];
 int playerhand[HAND];
 void standby(){
-    for(int i = 0; i < HAND; i++){
+    for(int i = 0; i < 2; i++){
         int dealercard = randomnumber();
         int playercard = randomnumber();
         dealerhand[i] = dealercard;
@@ -98,7 +98,6 @@ void mynextaction(int commandnumber){
             playersum += playerhand[i];
         }
     }
-    printf("【DEBUG】playersum表示：%d\n", playersum);
 }
 
 int dealersum = 0;
@@ -111,8 +110,9 @@ void dealernextaction(){
         for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
             if(dealerhand[i] == 0){
                 dealerhand[i] = randomnumber();
+                tempsum += dealerhand[i];
             }
-            if(dealersum >= 17){
+            if(tempsum >= 17){
                 break;
             }
         }
@@ -123,7 +123,6 @@ void dealernextaction(){
     for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
         dealersum += dealerhand[i];        
     }
-    printf("【DEBUG】dealersum表示：%d\n", dealersum);
 }
 
 int upflag = 0;
@@ -215,5 +214,5 @@ int main(void){
         }
     }
     printf("残金：%d\n", mymoney);
-    printf("収支：%d\n", mymoney - initialmymoney);
+    printf("収支：%+d\n", mymoney - initialmymoney);
 }
