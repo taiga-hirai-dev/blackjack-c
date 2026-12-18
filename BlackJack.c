@@ -20,8 +20,7 @@
 #define HAND 5
 
 int randomnumber(){
-    srand((unsigned int)time(NULL));
-    int randomnumber = rand() % (CARDS + 1);
+    int randomnumber = (rand() % (CARDS)) + 1;
     return randomnumber;
 }
 
@@ -36,7 +35,7 @@ void selectmybetcommand(){
     int betnumber;
     while(selectflag == 0){
         printf("掛け金を選択して下さい（【1】$10【2】$30【3】$50）->");
-        scanf("%d\n", &betnumber);
+        scanf("%d", &betnumber);
         if(betnumber < 1 || betnumber > 3){
             printf("※エラー：掛け金は1~3の数字から一つ選択して下さい。");
             continue;
@@ -87,16 +86,19 @@ void mynextaction(int commandnumber){
     if(commandnumber == 1 || commandnumber == 2){
         if(commandnumber == 2){
             for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
-                if(playerhand[i] == '0'){
+                if(playerhand[i] == 0){
                     playerhand[i] = randomnumber();
                     break;
                 }
-                playersum += playerhand[i];
             }
         } else if(commandnumber == 1){
             judgeflag++;
         }
+        for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++ ){
+            playersum += playerhand[i];
+        }
     }
+    printf("【DEBUG】playersum表示：%d\n", playersum);
 }
 
 int dealersum = 0;
@@ -107,10 +109,9 @@ void dealernextaction(){
     }
     if(tempsum < 17){
         for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
-            if(dealerhand[i] == '0'){
+            if(dealerhand[i] == 0){
                 dealerhand[i] = randomnumber();
             }
-            dealersum += dealerhand[i];
             if(dealersum >= 17){
                 break;
             }
@@ -119,6 +120,10 @@ void dealernextaction(){
     } else{
         judgeflag++;
     }
+    for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
+        dealersum += dealerhand[i];        
+    }
+    printf("【DEBUG】dealersum表示：%d\n", dealersum);
 }
 
 int upflag = 0;
@@ -129,12 +134,14 @@ void judgement(){
             printf("YOU WIN!\n");
             printf("自分の手札：【合計】%d ", playersum);
             for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
-                printf("(%d,)", playerhand[i]);
+                printf("(%d)", playerhand[i]);
             }
+            printf("\n");
             printf("相手の手札：【合計】%d ", dealersum);
             for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
-                printf("(%d,)", dealerhand[i]);
+                printf("(%d)", dealerhand[i]);
             }
+            printf("\n");
             upflag = 1;            
         } else if(playersum < dealersum || playersum > 21){
             printf("YOU LOSE...");
@@ -145,23 +152,27 @@ void judgement(){
             }
             printf("自分の手札：【合計】%d ", playersum);
             for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
-                printf("(%d,)", playerhand[i]);
+                printf("(%d)", playerhand[i]);
             }
+            printf("\n");
             printf("相手の手札：【合計】%d ", dealersum);
             for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
-                printf("(%d,)", dealerhand[i]);
+                printf("(%d)", dealerhand[i]);
             }
+            printf("\n");
             downflag = 1;   
         } else{
             printf("DRAW\n");
             printf("自分の手札：【合計】%d ", playersum);
             for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
-                printf("(%d,)", playerhand[i]);
+                printf("(%d),", playerhand[i]);
             }
+            printf("\n");
             printf("相手の手札：【合計】%d ", dealersum);
             for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
-                printf("(%d,)", dealerhand[i]);
+                printf("(%d)", dealerhand[i]);
             }               
+            printf("\n");
         }
     }
 }
@@ -177,6 +188,7 @@ int calcmytip(int mymoney){
 }
 
 int main(void){
+    srand((unsigned int)time(NULL));
 
     int mymoney = 100;
     int initialmymoney = mymoney;
