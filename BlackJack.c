@@ -129,7 +129,7 @@ int upflag = 0;
 int downflag = 0;
 void judgement(){
     if(judgeflag == 2){
-        if(playersum > dealersum){
+        if(playersum > dealersum && playersum < 22){
             printf("YOU WIN!\n");
             printf("自分の手札：【合計】%d ", playersum);
             for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
@@ -211,6 +211,10 @@ int main(void){
         scanf("%d", &continueflag);
         if(continueflag == 2){
             break;
+        } else if(continueflag == 1){
+            judgeflag = 0;
+            playersum = 0;
+            dealersum = 0;
         }
     }
     printf("残金：%d\n", mymoney);
