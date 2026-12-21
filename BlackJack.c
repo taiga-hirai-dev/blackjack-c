@@ -94,8 +94,18 @@ void mynextaction(int commandnumber){
         } else if(commandnumber == 1){
             judgeflag++;
         }
+        int tempsum = 0;
         for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++ ){
-            playersum += playerhand[i];
+            tempsum += playerhand[i];
+        }
+        playersum = tempsum;
+        printf("自分の手札：【合計】%d ", playersum);
+        for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
+            printf("(%d)", playerhand[i]);
+        }
+        printf("\n");
+        if(playersum > 21){
+            judgeflag++;
         }
     }
 }
@@ -128,7 +138,7 @@ void dealernextaction(){
 int upflag = 0;
 int downflag = 0;
 void judgement(){
-    if(judgeflag == 2){
+    if(judgeflag >= 2){
         if(playersum > dealersum && playersum < 22){
             printf("YOU WIN!\n");
             printf("自分の手札：【合計】%d ", playersum);
@@ -194,10 +204,10 @@ int main(void){
     while(mymoney > 0){
         printf("=====ブラックジャック=====\n");
         openstatus(mymoney);
+        selectmybetcommand();
+        standby();
 
         while(judgeflag < 2){
-            selectmybetcommand();
-            standby();
             int commandnumber = command();
             mynextaction(commandnumber);
             dealernextaction();
