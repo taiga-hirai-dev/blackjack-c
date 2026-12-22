@@ -80,6 +80,21 @@ int command(){
     return command;
 }
 
+int calc_A(int hand[], int size, int playersum){
+    int tempsum = playersum;
+    int ace_count = 0;
+    for(int i = 0; i < size; i++){
+       if(hand[i] == 1){
+            ace_count++;
+       }
+    }
+    while(tempsum > 21 && ace_count > 0){
+        tempsum -= 10;
+        ace_count--;
+    }
+    return tempsum;
+}
+
 int playersum = 0;
 int judgeflag = 0;
 void mynextaction(int commandnumber){
@@ -95,10 +110,21 @@ void mynextaction(int commandnumber){
             judgeflag++;
         }
         int tempsum = 0;
+        int tempplayerhand = 0;
         for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++ ){
-            tempsum += playerhand[i];
+            tempplayerhand = playerhand[i];
+            if(tempplayerhand > 10 && tempplayerhand < 14){
+                tempplayerhand = 10;
+            }
+            if(tempplayerhand == 1){
+                tempplayerhand = 11;
+            }
+            tempsum += tempplayerhand;
         }
         playersum = tempsum;
+        if(playersum > 21){
+            playersum = calc_A(playerhand, HAND, playersum);
+        }
         printf("自分の手札：【合計】%d ", playersum);
         for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
             printf("(%d)", playerhand[i]);
@@ -113,33 +139,53 @@ void mynextaction(int commandnumber){
 int dealersum = 0;
 void dealernextaction(){
     int tempsum = 0;
+    int tempdealerhand = 0;
     for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
-        tempsum += dealerhand[i];
+        tempdealerhand = dealerhand[i];
+        if(tempdealerhand > 10 && tempdealerhand < 14){
+            tempdealerhand = 10;
+        }
+        if(tempdealerhand == 1){
+            tempdealerhand = 11;
+        }
+        tempsum += tempdealerhand;
     }
-    if(tempsum < 17){
+    if(tempsum > 21){
+        tempsum = calc_A(dealerhand, HAND, tempsum);
+    }
+    while(tempsum < 17){
         for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
             if(dealerhand[i] == 0){
                 dealerhand[i] = randomnumber();
-                tempsum += dealerhand[i];
+                tempdealerhand = dealerhand[i];
+                if(tempdealerhand > 10 && tempdealerhand < 14){
+                    tempdealerhand = 10;
+                }
+                if(tempdealerhand == 1){
+                    tempdealerhand = 11;
+                }
+                tempsum += tempdealerhand;
+                if(tempsum > 21){
+                    tempsum = calc_A(dealerhand, HAND, tempsum);
+                }
+                break;
             }
             if(tempsum >= 17){
                 break;
             }
         }
-        judgeflag++;
-    } else{
+    }
+    if(tempsum >= 18){
         judgeflag++;
     }
-    for(int i = 0; i < sizeof(dealerhand) / sizeof(dealerhand[0]); i++){
-        dealersum += dealerhand[i];        
-    }
+    dealersum = tempsum;
 }
 
 int upflag = 0;
 int downflag = 0;
 void judgement(){
     if(judgeflag >= 2){
-        if(playersum > dealersum && playersum < 22){
+        if(playersum < 22 && (playersum > dealersum || dealersum > 21)){
             printf("YOU WIN!\n");
             printf("自分の手札：【合計】%d ", playersum);
             for(int i = 0; i < sizeof(playerhand) / sizeof(playerhand[0]); i++){
